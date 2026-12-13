@@ -18,3 +18,4 @@ Personal Neovim configuration. Owner is new to Neovim.
 - `lua/config/picker.lua` – native `:find` / `:Grep` fuzzy pickers
 - `lua/config/plugins.lua` – vim.pack plugins and their setup
 - `lua/config/lsp.lua` – LSP servers, diagnostics, LspAttach keymaps
+- `lua/config/herdr.lua` – Herdr multiplexer pane navigation

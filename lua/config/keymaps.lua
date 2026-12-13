@@ -35,10 +35,13 @@ map("x", ">", ">gv")
 map("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
 
 -- Windows [common: Josean]
-map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
-map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
-map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
-map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+-- <C-h/j/k/l> move between Neovim splits; at the edge, hand off to the
+-- surrounding Herdr pane (see lua/config/herdr.lua). Outside Herdr: splits only.
+local nav = require("config.herdr").navigate
+map("n", "<C-h>", function() nav("h") end, { desc = "Window/pane left" })
+map("n", "<C-j>", function() nav("j") end, { desc = "Window/pane down" })
+map("n", "<C-k>", function() nav("k") end, { desc = "Window/pane up" })
+map("n", "<C-l>", function() nav("l") end, { desc = "Window/pane right" })
 map("n", "<leader>sv", "<C-w>v", { desc = "Split vertical" })
 map("n", "<leader>sh", "<C-w>s", { desc = "Split horizontal" })
 map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close split" })

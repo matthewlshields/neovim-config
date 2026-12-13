@@ -50,12 +50,25 @@ Use a Nerd Font in Windows Terminal for icons (optional).
 | `<leader>cf` | Format |
 | `<leader>e` / `<leader>q` | Diagnostic float / loclist |
 | `[d` `]d` `[q` `]q` | Prev/next diagnostic, quickfix |
-| `<C-h/j/k/l>` | Move between windows |
+| `<C-h/j/k/l>` | Move between windows; at the edge, moves to the next Herdr pane |
 | `<leader>sv` `sh` `sx` | Split vertical / horizontal / close |
 | `J` `K` (visual) | Move selection |
 | `<leader>pu` | Update plugins |
 
 In the picker popup: `<Tab>`/`<S-Tab>` move, `<CR>` opens (first match if none selected), `<Up>`/`<Down>` browse history.
+
+## Herdr
+
+Inside Herdr, `<C-h/j/k/l>` crosses from Neovim splits into Herdr panes. To come back
+(from a shell pane into Neovim) use Herdr's keys. Prefix-free chords, in `~/.config/herdr/config.toml`:
+
+```toml
+[keys]
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+```
 
 ## Plugins (vim.pack)
 
