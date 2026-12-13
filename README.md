@@ -1,1 +1,87 @@
 # neovim-config
+
+Neovim 0.13 config, native-first. Runs on WSL (Ubuntu) under Windows Terminal.
+
+## Install (WSL)
+
+```sh
+# Neovim 0.13
+curl -LO https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
+sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz && sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+
+# Tools: ripgrep (pickers), C compiler + tree-sitter CLI (parsers), unzip (Mason)
+sudo apt install ripgrep build-essential unzip curl git
+# tree-sitter CLI 0.26.1+: download from https://github.com/tree-sitter/tree-sitter/releases (not npm)
+
+# Clipboard bridge to Windows
+# Put win32yank.exe (https://github.com/equalsraf/win32yank/releases) on your Windows PATH
+
+git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
+nvim   # confirm plugin install on first launch, then :Mason to install
+       # lua-language-server, basedpyright, ruff
+```
+
+## Install (macOS)
+
+```sh
+brew install neovim ripgrep tree-sitter-cli
+xcode-select --install   # C compiler for treesitter parsers
+git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
+nvim   # then :Mason, same servers as above
+```
+
+Clipboard works natively on macOS (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
+
+Use a Nerd Font in Windows Terminal for icons (optional).
+
+## Keys (leader = Space)
+
+| Keys | Action |
+|---|---|
+| `<leader>ff` | Find file (native fuzzy `:find`) |
+| `<leader>fg` | Live grep (`:Grep`) |
+| `<leader>fw` | Grep word under cursor → quickfix |
+| `<leader>fb` / `fr` / `fh` | Buffers / recent files / help |
+| `-` | Open parent directory |
+| `n` `N` `*` `#` `<C-d>` `<C-u>` `<C-o>` `<C-i>` `G` `%` | Move and center |
+| `<leader>tc` | Toggle always-centered cursor |
+| `gd` `gy` `gD` | Definition / type definition / declaration (centered) |
+| `K` `grn` `gra` `grr` `gri` `gO` | Native LSP: hover, rename, action, refs, impl, symbols |
+| `<leader>cf` | Format |
+| `<leader>e` / `<leader>q` | Diagnostic float / loclist |
+| `[d` `]d` `[q` `]q` | Prev/next diagnostic, quickfix |
+| `<C-h/j/k/l>` | Move between windows; at the edge, moves to the next Herdr pane |
+| `<leader>sv` `sh` `sx` | Split vertical / horizontal / close |
+| `J` `K` (visual) | Move selection |
+| `<leader>pu` | Update plugins |
+
+In the picker popup: `<Tab>`/`<S-Tab>` move, `<CR>` opens (first match if none selected), `<Up>`/`<Down>` browse history.
+
+## Herdr
+
+Inside Herdr, `<C-h/j/k/l>` crosses from Neovim splits into Herdr panes. To come back
+(from a shell pane into Neovim) use Herdr's keys. Prefix-free chords, in `~/.config/herdr/config.toml`:
+
+```toml
+[keys]
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+```
+
+## Plugins (vim.pack)
+
+| Plugin | Why not native |
+|---|---|
+| nvim-lspconfig | Server definitions (cmd, root markers) |
+| mason.nvim | Installs language servers without system packages |
+| nvim-treesitter (main) | Python parser; Neovim bundles only Lua/Vim/C/Markdown/query parsers |
+| smear-cursor.nvim | Cursor trail; Windows Terminal has no native cursor trail |
+
+## Reference configs
+
+Common settings were taken from:
+- ThePrimeagen – https://github.com/ThePrimeagen/init.lua
+- TJ DeVries – https://github.com/tjdevries/config.nvim
+- Josean Martinez – https://github.com/josean-dev/dev-environment-files

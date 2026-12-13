@@ -1,0 +1,18 @@
+-- Neovim 0.13 configuration entry point.
+-- Leader must be set before any mapping that uses <leader> is defined.
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+if vim.fn.has("nvim-0.13") == 0 then
+  vim.notify("This config targets Neovim 0.13+", vim.log.levels.WARN)
+end
+
+-- Experimental redesigned message/cmdline UI (0.12+). Remove this line if it misbehaves.
+require("vim._core.ui2").enable({})
+
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+require("config.picker")   -- native :find fuzzy file picker
+require("config.plugins")  -- vim.pack plugins
+require("config.lsp")
