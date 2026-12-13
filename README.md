@@ -13,8 +13,6 @@ sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz && sudo ln -sf /opt/nvim-linux-x8
 sudo apt install ripgrep build-essential unzip curl git
 # tree-sitter CLI 0.26.1+: download from https://github.com/tree-sitter/tree-sitter/releases (not npm)
 
-# Clipboard bridge to Windows
-# Put win32yank.exe (https://github.com/equalsraf/win32yank/releases) on your Windows PATH
 
 git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
 nvim   # confirm plugin install on first launch, then :Mason to install
@@ -30,7 +28,7 @@ git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
 nvim   # then :Mason, same servers as above
 ```
 
-Clipboard works natively on macOS (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
+Clipboard: WSL uses Windows' built-in `clip.exe`/PowerShell; macOS uses pbcopy/pbpaste (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
 
 Use a Nerd Font in Windows Terminal for icons (optional).
 

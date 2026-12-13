@@ -51,8 +51,19 @@ opt.autocomplete = true
 opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 opt.pumheight = 12
 
--- Clipboard: sync with the system clipboard. Scheduled because detecting the
--- clipboard provider can slow startup. On WSL install win32yank.exe (see README).
+-- Clipboard: sync with the system clipboard.
+-- WSL: use Windows' built-in clip.exe / PowerShell (no third-party binary; :h clipboard-wsl).
+-- macOS: pbcopy/pbpaste are detected automatically.
+if vim.fn.has("wsl") == 1 then
+  local paste = 'powershell.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))'
+  vim.g.clipboard = {
+    name = "WslClipboard",
+    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
+    paste = { ["+"] = paste, ["*"] = paste },
+    cache_enabled = 0,
+  }
+end
+-- Scheduled because provider detection can slow startup.
 vim.schedule(function()
   opt.clipboard = "unnamedplus"
 end)

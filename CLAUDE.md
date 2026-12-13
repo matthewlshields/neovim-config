@@ -10,6 +10,14 @@ Personal Neovim configuration. Owner is new to Neovim.
 - Comment non-obvious settings; mark settings shared by popular configs with `[common]`.
 - Verify with `nvim --headless -c 'qa'` (no errors) before committing.
 
+## Security and maintenance (required)
+- Every open-source dependency (plugin, LSP server, CLI tool) must be evaluated for security before it is added. Record the evaluation in `docs/decisions.md`.
+- Reject projects that are archived, deprecated, abandoned, or not receiving security updates. Flag single-maintainer or slow-moving projects and say why they are acceptable.
+- Check: last commit/release, active maintainers, archived status, security advisories, and what the code executes or downloads.
+- Prefer native Neovim features; they get security fixes with Neovim releases.
+- Re-audit plugins periodically (`:packupdate`, review `nvim-pack-lock.json` diffs) and after Neovim/OS upgrades.
+- Deprecations are tech debt to fix, not ignore: run `:checkhealth vim.deprecated` after upgrades and resolve every warning.
+
 ## Layout
 - `init.lua` – leader, ui2, requires modules in order
 - `lua/config/options.lua` – options

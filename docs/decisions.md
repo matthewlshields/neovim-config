@@ -47,3 +47,28 @@ tomorrow-night-blue, lualine (OceanicNext), `cmdheight=0`, `laststatus=3`,
 
 fzf shell keys (`Ctrl-T`, `Alt-C`, `Ctrl-R`, `**<Tab>`) are enabled in
 `~/.bashrc` on WSL via `~/.fzf.bash`. Mac: not yet verified. Not part of this repo.
+
+## Dropped: win32yank — 2026-12
+
+Third-party clipboard binary on WSL. Replaced by Windows' built-in `clip.exe` (copy)
+and PowerShell `Get-Clipboard` (paste), per `:h clipboard-wsl`. No extra dependency.
+Trade-off: paste via PowerShell is slightly slower.
+
+## Dependency security audit — 2026-12-13
+
+Method: git history of each repo (last commit, 2026 activity, unique committers in the
+last 12 months), code review for what it executes/downloads. Archived status and
+GitHub security advisories were not checkable from the audit environment; verify on
+GitHub when reviewing.
+
+| Plugin | Last commit | Commits 2026 | Committers (12 mo) | Executes / downloads | Verdict |
+|---|---|---|---|---|---|
+| neovim/nvim-lspconfig | 2026-12-13 | 522 | 199 | Config data only; Neovim runs the servers | Keep |
+| nvim-treesitter/nvim-treesitter (main) | 2026-12-12 | 203 | 46 | Downloads and compiles parser sources | Keep |
+| nvim-tree/nvim-web-devicons | 2026-12-08 | 36 | 22 | Icon data only | Keep |
+| mason-org/mason.nvim | 2026-06-11 (v2.3.1) | 23 | 6 | Downloads LSP binaries per registry | Keep; watch. Plugin is mature/slow-moving; mason-registry is very active (last commit 2026-12-13). Highest supply-chain surface: only install servers you need. |
+| sphamba/smear-cursor.nvim | 2026-10-04 | 16 | 5 | Rendering only | Keep; watch (small team) |
+| nvim-lualine/lualine.nvim | 2026-05-31 | 11 | 8 | Statusline rendering; runs git for branch | Keep; watch (slow-moving but stable) |
+| gnfisher/tomorrow-night-blue.nvim | 2026-02-06 | 1 | 2 | None (highlight definitions only; no system/io/os calls found) | Accepted risk: single maintainer, ~1 year old. Low impact because it executes nothing. Replace if it goes stale or breaks on a Neovim upgrade. |
+
+Neovim 0.13 itself: current stable; `:checkhealth vim.deprecated` reports no warnings for this config.
