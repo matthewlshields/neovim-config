@@ -21,6 +21,17 @@ nvim   # confirm plugin install on first launch, then :Mason to install
        # lua-language-server, basedpyright, ruff
 ```
 
+## Install (macOS)
+
+```sh
+brew install neovim ripgrep tree-sitter-cli
+xcode-select --install   # C compiler for treesitter parsers
+git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
+nvim   # then :Mason, same servers as above
+```
+
+Clipboard works natively on macOS (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
+
 Use a Nerd Font in Windows Terminal for icons (optional).
 
 ## Keys (leader = Space)
