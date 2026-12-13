@@ -67,3 +67,11 @@ end
 vim.schedule(function()
   opt.clipboard = "unnamedplus"
 end)
+
+-- Disable remote-plugin providers. Nothing in this config uses them, and each
+-- would need an extra package (npm neovim, pynvim, Neovim::Ext, neovim gem).
+-- Removes the vim.provider warnings in :checkhealth.
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0

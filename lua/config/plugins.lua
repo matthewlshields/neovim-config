@@ -24,10 +24,29 @@ vim.pack.add({
 
 require("mason").setup()
 
--- Parsers compile locally: requires tree-sitter CLI and a C compiler (see README).
+-- Tools Mason keeps installed (audited in docs/decisions.md). Installs are async;
+-- check progress with :Mason. Add a tool here only after evaluating it.
+local mason_tools = { "lua-language-server", "basedpyright", "ruff", "tree-sitter-cli" }
+local registry = require("mason-registry")
+registry.refresh(function()
+  for _, name in ipairs(mason_tools) do
+    local ok_pkg, pkg = pcall(registry.get_package, name)
+    if ok_pkg and not pkg:is_installed() and not pkg:is_installing() then
+      pkg:install()
+    end
+  end
+end)
+
+-- Parsers compile locally: requires tree-sitter CLI (installed by Mason above)
+-- and a C compiler (build-essential on WSL, Xcode CLT on macOS).
 local ok, ts = pcall(require, "nvim-treesitter")
 if ok then
-  ts.install({ "python", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "bash", "json", "toml", "yaml" })
+  -- setup() puts the parser install dir on 'runtimepath' (fixes checkhealth error)
+  ts.setup({ install_dir = vim.fn.stdpath("data") .. "/site" })
+  -- Skip until the CLI exists, so a fresh machine doesn't error on every start.
+  if vim.fn.executable("tree-sitter") == 1 then
+    ts.install({ "python", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "bash", "json", "toml", "yaml" })
+  end
 end
 
 vim.cmd.colorscheme("tomorrow-night-blue")

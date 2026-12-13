@@ -86,3 +86,26 @@ colours, diff backgrounds, float backgrounds.
 **If adopted:** set `vim.cmd.colorscheme("tnb-base16")` in `lua/config/plugins.lua`,
 remove tomorrow-night-blue.nvim from `vim.pack.add` and run `:packdel tomorrow-night-blue.nvim`.
 **If rejected:** delete `colors/tnb-base16.lua`, remove mini.base16, `:packdel mini.base16`.
+
+## Mason-managed tools — 2026-12-13
+
+`lua/config/plugins.lua` keeps an explicit list installed via Mason (no
+mason-lspconfig). Only audited tools go in the list.
+
+| Tool | Upstream | Last commit | Commits 2026 | Committers (12 mo) | Verdict |
+|---|---|---|---|---|---|
+| lua-language-server | LuaLS/lua-language-server | 2026-12-13 (3.19.4) | 154 | 24 | Keep |
+| basedpyright | DetachHead/basedpyright | 2026-11-25 (v1.40.1) | 365 | 56 | Keep |
+| ruff | astral-sh/ruff | 2026-12-12 (0.17.7) | 5527 | 363 | Keep |
+| tree-sitter-cli | tree-sitter/tree-sitter | 2026-12-12 | 732 | 64 | Keep (needed to build parsers) |
+
+## Checkhealth review — 2026-12-13 (WSL, edge)
+
+| Finding | Action |
+|---|---|
+| LSP servers not executable | Auto-installed by Mason on start |
+| nvim-treesitter: tree-sitter-cli missing | Auto-installed by Mason; parsers install on the next start |
+| nvim-treesitter: install dir not in runtimepath | Fixed: call `require("nvim-treesitter").setup()` |
+| Node/Perl/Python/Ruby provider warnings | Providers disabled; unused by this config |
+| Terminal: graphics protocol not supported | Ignore. Windows Terminal lacks the kitty graphics protocol; nothing here uses images |
+| Mason: cargo, luarocks, ruby, php, julia, pip missing | Ignore. Only needed for packages built with those languages; none in the list |

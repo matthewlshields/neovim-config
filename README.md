@@ -9,23 +9,22 @@ Neovim 0.13 config, native-first. Runs on WSL (Ubuntu) under Windows Terminal.
 curl -LO https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
 sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz && sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
 
-# Tools: ripgrep (pickers), C compiler + tree-sitter CLI (parsers), unzip (Mason)
+# Tools: ripgrep (pickers), C compiler (parsers), unzip (Mason). Mason installs LSP servers and tree-sitter CLI.
 sudo apt install ripgrep build-essential unzip curl git
-# tree-sitter CLI 0.26.1+: download from https://github.com/tree-sitter/tree-sitter/releases (not npm)
-
 
 git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
-nvim   # confirm plugin install on first launch, then :Mason to install
-       # lua-language-server, basedpyright, ruff
+nvim   # confirm plugin install on first launch; Mason then installs
+       # lua-language-server, basedpyright, ruff, tree-sitter-cli (watch :Mason).
+       # Restart once they finish so treesitter parsers build.
 ```
 
 ## Install (macOS)
 
 ```sh
-brew install neovim ripgrep tree-sitter-cli
+brew install neovim ripgrep
 xcode-select --install   # C compiler for treesitter parsers
 git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
-nvim   # then :Mason, same servers as above
+nvim   # Mason installs the same tools automatically; restart once done
 ```
 
 Clipboard: WSL uses Windows' built-in `clip.exe`/PowerShell; macOS uses pbcopy/pbpaste (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
