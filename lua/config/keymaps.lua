@@ -66,7 +66,7 @@ map("n", "<leader>sh", "<C-w>s", { desc = "Split horizontal" })
 map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close split" })
 
 -- File explorer: 0.13 shows a directory listing buffer (filetype=directory).
-map("n", "-", "<cmd>edit %:p:h<CR>", { desc = "Open parent directory" })
+map("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
 
 -- Pickers (native; see lua/config/picker.lua)
 map("n", "<leader>ff", ":find ", { desc = "Find file" })

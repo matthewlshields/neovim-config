@@ -19,3 +19,4 @@ Personal Neovim configuration. Owner is new to Neovim.
 - `lua/config/plugins.lua` – vim.pack plugins and their setup
 - `lua/config/lsp.lua` – LSP servers, diagnostics, LspAttach keymaps
 - `lua/config/herdr.lua` – Herdr multiplexer pane navigation
+- `docs/decisions.md` – kept/dropped features and why; update when adding or removing features
