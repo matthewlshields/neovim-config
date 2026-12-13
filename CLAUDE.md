@@ -1,0 +1,20 @@
+# CLAUDE.md
+
+Personal Neovim configuration. Owner is new to Neovim.
+
+## Rules
+- Target Neovim 0.13+. Use `vim.o`/`vim.opt`, `vim.keymap.set`, `vim.lsp.config`/`vim.lsp.enable`, `vim.pack`.
+- Prefer native features over plugins. Add a plugin only when no native option exists; say why in a comment.
+- Plugins are declared only in `lua/config/plugins.lua` via `vim.pack.add`. Commit `nvim-pack-lock.json`.
+- Every keymap gets a `desc`. Leader is `<Space>`. Don't remap `Q` (0.13 multicursor).
+- Comment non-obvious settings; mark settings shared by popular configs with `[common]`.
+- Verify with `nvim --headless -c 'qa'` (no errors) before committing.
+
+## Layout
+- `init.lua` – leader, ui2, requires modules in order
+- `lua/config/options.lua` – options
+- `lua/config/keymaps.lua` – global keymaps
+- `lua/config/autocmds.lua` – autocommands (yank highlight, treesitter start)
+- `lua/config/picker.lua` – native `:find` / `:Grep` fuzzy pickers
+- `lua/config/plugins.lua` – vim.pack plugins and their setup
+- `lua/config/lsp.lua` – LSP servers, diagnostics, LspAttach keymaps
