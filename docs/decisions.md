@@ -71,4 +71,18 @@ GitHub when reviewing.
 | nvim-lualine/lualine.nvim | 2026-05-31 | 11 | 8 | Statusline rendering; runs git for branch | Keep; watch (slow-moving but stable) |
 | gnfisher/tomorrow-night-blue.nvim | 2026-02-06 | 1 | 2 | None (highlight definitions only; no system/io/os calls found) | Accepted risk: single maintainer, ~1 year old. Low impact because it executes nothing. Replace if it goes stale or breaks on a Neovim upgrade. |
 
+| nvim-mini/mini.base16 | 2026-11-20 (mini.nvim: 361 commits 2026, last 2026-12-11) | — | 8 (mini.nvim) | None (highlight definitions only; no system/io/os calls found) | Trial (see below) |
+
 Neovim 0.13 itself: current stable; `:checkhealth vim.deprecated` reports no warnings for this config.
+
+## Trial: tnb-base16 vs tomorrow-night-blue — 2026-12
+
+`colors/tnb-base16.lua` renders the identical Tomorrow Night Blue palette through
+mini.base16 (actively maintained, part of mini.nvim). Default remains
+tomorrow-night-blue. Compare with `:colorscheme tnb-base16` /
+`:colorscheme tomorrow-night-blue`. Expected differences: operator/punctuation
+colours, diff backgrounds, float backgrounds.
+
+**If adopted:** set `vim.cmd.colorscheme("tnb-base16")` in `lua/config/plugins.lua`,
+remove tomorrow-night-blue.nvim from `vim.pack.add` and run `:packdel tomorrow-night-blue.nvim`.
+**If rejected:** delete `colors/tnb-base16.lua`, remove mini.base16, `:packdel mini.base16`.

@@ -12,6 +12,8 @@ vim.pack.add({
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   -- Colour scheme (Neovim ships only basic built-in schemes)
   gh("gnfisher/tomorrow-night-blue.nvim"),
+  -- Trial replacement: same palette via mini.base16 (colors/tnb-base16.lua)
+  gh("nvim-mini/mini.base16"),
   -- Status line with git branch/diff/diagnostics sections; built-in 'statusline'
   -- can do this but needs hand-written expressions. Icons from devicons.
   gh("nvim-lualine/lualine.nvim"),

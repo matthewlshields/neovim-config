@@ -8,6 +8,10 @@
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
     },
+    "mini.base16": {
+      "rev": "1a3f3ccd1a6b9b924093df442b806cbe95f9666b",
+      "src": "https://github.com/nvim-mini/mini.base16"
+    },
     "nvim-lspconfig": {
       "rev": "679e0746bcc04d523235fe5c3af5a11bd5edf75d",
       "src": "https://github.com/neovim/nvim-lspconfig"

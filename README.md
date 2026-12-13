@@ -81,6 +81,7 @@ focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 | mason.nvim | Installs language servers without system packages |
 | nvim-treesitter (main) | Python parser; Neovim bundles only Lua/Vim/C/Markdown/query parsers |
 | tomorrow-night-blue.nvim | Colour scheme |
+| mini.base16 | Trial: same palette as `:colorscheme tnb-base16` (better maintained) |
 | lualine.nvim + nvim-web-devicons | Status line with git/diagnostic sections and icons |
 | smear-cursor.nvim | Cursor trail; Windows Terminal has no native cursor trail |
 
