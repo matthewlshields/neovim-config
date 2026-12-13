@@ -54,6 +54,8 @@ Use a Nerd Font in Windows Terminal for icons (optional).
 | `<leader>sv` `sh` `sx` | Split vertical / horizontal / close |
 | `J` `K` (visual) | Move selection |
 | `<leader>d` | Delete without yanking |
+| `<leader>rw` | Replace word under cursor in file (`grn` for LSP rename) |
+| `<leader>u` | Undo tree |
 | `<leader>X` | Make file executable |
 | `<C-c>` | Clear search highlight (normal) / exit insert |
 | `<leader>pu` | Update plugins |

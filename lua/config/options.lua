@@ -42,6 +42,7 @@ opt.updatetime = 250
 opt.timeoutlen = 400
 opt.mouse = "a"
 opt.showmode = false        -- mode is shown in the statusline (lualine)
+opt.laststatus = 3          -- one global statusline across all splits
 opt.cmdheight = 0           -- hide the command line until it is used (ui2 overlays it)
 opt.winborder = "rounded"   -- borders on floating windows (hover, signature, etc.)
 

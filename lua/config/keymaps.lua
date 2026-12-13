@@ -41,6 +41,15 @@ map("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
 -- Delete into the black-hole register, keeping the last yank intact
 map({ "n", "x" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
 
+-- Replace the word under the cursor throughout the file (for code symbols prefer LSP rename: grn)
+map("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word in file" })
+
+-- Built-in undo tree (0.12+): browse every branch of the undo history
+map("n", "<leader>u", function()
+  vim.cmd.packadd("nvim.undotree")
+  require("undotree").open()
+end, { desc = "Toggle undo tree" })
+
 -- Make the current file executable (scripts)
 map("n", "<leader>X", "<cmd>!chmod +x %<CR>", { desc = "Make file executable", silent = true })
 
