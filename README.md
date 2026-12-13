@@ -32,6 +32,43 @@ Clipboard: WSL uses Windows' built-in `clip.exe`/PowerShell; macOS uses pbcopy/p
 
 Use a Nerd Font in Windows Terminal for icons (optional).
 
+## Edge setup (test a branch before merging)
+
+`NVIM_APPNAME` makes Neovim use a different config folder, with its own plugins,
+undo history and state. Your `main` setup in `~/.config/nvim` is never touched.
+
+```sh
+# One time: second clone, named nvim-edge
+git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim-edge
+
+# Check out the branch to test
+cd ~/.config/nvim-edge
+git fetch origin
+git switch <branch-name>        # e.g. claude/cool-archimedes-a8wzw1
+
+# Run it
+NVIM_APPNAME=nvim-edge nvim
+```
+
+Add an alias to `~/.bashrc` (or `~/.zshrc` on the Mac):
+
+```sh
+alias nvim-edge='NVIM_APPNAME=nvim-edge nvim'
+```
+
+| | main | edge |
+|---|---|---|
+| Config | `~/.config/nvim` | `~/.config/nvim-edge` |
+| Plugins, Mason servers, parsers | `~/.local/share/nvim` | `~/.local/share/nvim-edge` |
+| Undo, shada, logs | `~/.local/state/nvim` | `~/.local/state/nvim-edge` |
+
+First launch of edge installs its own plugins, so confirm the install and run `:Mason`
+again there. To pick up new commits: `git -C ~/.config/nvim-edge pull`, then `:restart`
+in Neovim. Checks worth running: `:checkhealth` and `:checkhealth vim.deprecated`.
+After the branch is merged, update main with `git -C ~/.config/nvim pull`.
+
+To reset edge completely: `rm -rf ~/.local/share/nvim-edge ~/.local/state/nvim-edge`.
+
 ## Keys (leader = Space)
 
 | Keys | Action |
