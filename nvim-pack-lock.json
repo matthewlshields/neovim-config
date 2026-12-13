@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
     "mason.nvim": {
       "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
       "src": "https://github.com/mason-org/mason.nvim"
@@ -13,9 +17,17 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
+    "nvim-web-devicons": {
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
     "smear-cursor.nvim": {
       "rev": "f6cb57c342268177f719acc3968b9d8de3ecc969",
       "src": "https://github.com/sphamba/smear-cursor.nvim"
+    },
+    "tomorrow-night-blue.nvim": {
+      "rev": "7afb568c364156129da4fd1150fb58f023ff80f4",
+      "src": "https://github.com/gnfisher/tomorrow-night-blue.nvim"
     }
   }
 }

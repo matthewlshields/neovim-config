@@ -53,6 +53,9 @@ Use a Nerd Font in Windows Terminal for icons (optional).
 | `<C-h/j/k/l>` | Move between windows; at the edge, moves to the next Herdr pane |
 | `<leader>sv` `sh` `sx` | Split vertical / horizontal / close |
 | `J` `K` (visual) | Move selection |
+| `<leader>d` | Delete without yanking |
+| `<leader>X` | Make file executable |
+| `<C-c>` | Clear search highlight (normal) / exit insert |
 | `<leader>pu` | Update plugins |
 
 In the picker popup: `<Tab>`/`<S-Tab>` move, `<CR>` opens (first match if none selected), `<Up>`/`<Down>` browse history.
@@ -77,6 +80,8 @@ focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 | nvim-lspconfig | Server definitions (cmd, root markers) |
 | mason.nvim | Installs language servers without system packages |
 | nvim-treesitter (main) | Python parser; Neovim bundles only Lua/Vim/C/Markdown/query parsers |
+| tomorrow-night-blue.nvim | Colour scheme |
+| lualine.nvim + nvim-web-devicons | Status line with git/diagnostic sections and icons |
 | smear-cursor.nvim | Cursor trail; Windows Terminal has no native cursor trail |
 
 ## Reference configs

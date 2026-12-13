@@ -10,6 +10,12 @@ vim.pack.add({
   gh("mason-org/mason.nvim"),
   -- Treesitter parsers (Lua/Vim parsers ship with Neovim; Python needs this)
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
+  -- Colour scheme (Neovim ships only basic built-in schemes)
+  gh("gnfisher/tomorrow-night-blue.nvim"),
+  -- Status line with git branch/diff/diagnostics sections; built-in 'statusline'
+  -- can do this but needs hand-written expressions. Icons from devicons.
+  gh("nvim-lualine/lualine.nvim"),
+  gh("nvim-tree/nvim-web-devicons"),
   -- Animated cursor trail when the cursor jumps (Windows Terminal has no native trail)
   gh("sphamba/smear-cursor.nvim"),
 })
@@ -21,6 +27,20 @@ local ok, ts = pcall(require, "nvim-treesitter")
 if ok then
   ts.install({ "python", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "bash", "json", "toml", "yaml" })
 end
+
+vim.cmd.colorscheme("tomorrow-night-blue")
+
+require("lualine").setup({
+  options = { theme = "OceanicNext" },
+  sections = {
+    lualine_a = { "mode" },
+    lualine_b = { "branch", "diff", "diagnostics" },
+    lualine_c = { "filename" },
+    lualine_x = { "encoding", "fileformat", "filetype" },
+    lualine_y = { "location" },
+    lualine_z = { "progress" },
+  },
+})
 
 require("smear_cursor").setup({
   smear_between_buffers = true,

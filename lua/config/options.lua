@@ -41,7 +41,8 @@ opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 opt.updatetime = 250
 opt.timeoutlen = 400
 opt.mouse = "a"
-opt.showmode = false        -- mode is shown in the statusline
+opt.showmode = false        -- mode is shown in the statusline (lualine)
+opt.cmdheight = 0           -- hide the command line until it is used (ui2 overlays it)
 opt.winborder = "rounded"   -- borders on floating windows (hover, signature, etc.)
 
 -- Completion: native insert-mode autocompletion (0.12+), no plugin needed.

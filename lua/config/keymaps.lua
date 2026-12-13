@@ -3,6 +3,10 @@ local map = vim.keymap.set
 
 -- Clear search highlight
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("n", "<C-c>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+
+-- <C-c> in insert mode skips InsertLeave autocmds; map it to a real <Esc>
+map("i", "<C-c>", "<Esc>", { desc = "Exit insert mode" })
 
 -- Center the cursor line after jumping to a new location [common: ThePrimeagen]
 map("n", "n", "nzzzv", { desc = "Next match (centered)" })
@@ -33,6 +37,12 @@ map("x", ">", ">gv")
 
 -- Paste over selection without losing the yanked text
 map("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
+
+-- Delete into the black-hole register, keeping the last yank intact
+map({ "n", "x" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+
+-- Make the current file executable (scripts)
+map("n", "<leader>X", "<cmd>!chmod +x %<CR>", { desc = "Make file executable", silent = true })
 
 -- Windows [common: Josean]
 -- <C-h/j/k/l> move between Neovim splits; at the edge, hand off to the
