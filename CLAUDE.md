@@ -29,3 +29,6 @@ Personal Neovim configuration. Owner is new to Neovim.
 - `lua/config/herdr.lua` – Herdr multiplexer pane navigation
 - `colors/` – local colour schemes (`tnb-base16.lua`)
 - `docs/decisions.md` – kept/dropped features and why; update when adding or removing features
+
+## Deprecation checks
+`:checkhealth vim.deprecated` only reports deprecated functions after they have been called, so code that hasn't run yet (an autocmd waiting for its event, say) isn't reported. After upgrades, also read `:h deprecated` and the release's `news-*.txt`, and search this config for every function listed.

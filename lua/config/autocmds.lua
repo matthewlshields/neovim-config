@@ -1,10 +1,11 @@
 local group = vim.api.nvim_create_augroup("user_config", { clear = true })
 local au = vim.api.nvim_create_autocmd
 
--- Briefly highlight yanked text
-au("TextYankPost", {
+-- Briefly highlight yanked and pasted text (vim.hl.hl_op replaces the
+-- deprecated vim.hl.on_yank in 0.13)
+au({ "TextYankPost", "TextPutPost" }, {
   group = group,
-  callback = function() vim.hl.on_yank({ timeout = 200 }) end,
+  callback = function() vim.hl.hl_op({ timeout = 200 }) end,
 })
 
 -- Return to last edit position when reopening a file, centered
