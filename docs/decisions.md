@@ -73,7 +73,7 @@ GitHub when reviewing.
 
 | nvim-mini/mini.base16 | 2026-11-20 (mini.nvim: 361 commits 2026, last 2026-12-11) | — | 8 (mini.nvim) | None (highlight definitions only; no system/io/os calls found) | Trial (see below) |
 
-Neovim 0.13 itself: current stable; `:checkhealth vim.deprecated` reports no warnings for this config.
+Neovim 0.13 itself: current stable. `vim.hl.on_yank()` (deprecated in 0.13) was replaced with `vim.hl.hl_op()` on 2026-12-14; no other deprecated functions in use.
 
 ## Trial: tnb-base16 vs tomorrow-night-blue — 2026-12
 
