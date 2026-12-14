@@ -3,6 +3,10 @@ local map = vim.keymap.set
 
 -- Clear search highlight
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("n", "<C-c>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+
+-- <C-c> in insert mode skips InsertLeave autocmds; map it to a real <Esc>
+map("i", "<C-c>", "<Esc>", { desc = "Exit insert mode" })
 
 -- Center the cursor line after jumping to a new location [common: ThePrimeagen]
 map("n", "n", "nzzzv", { desc = "Next match (centered)" })
@@ -34,6 +38,21 @@ map("x", ">", ">gv")
 -- Paste over selection without losing the yanked text
 map("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
 
+-- Delete into the black-hole register, keeping the last yank intact
+map({ "n", "x" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
+
+-- Replace the word under the cursor throughout the file (for code symbols prefer LSP rename: grn)
+map("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word in file" })
+
+-- Built-in undo tree (0.12+): browse every branch of the undo history
+map("n", "<leader>u", function()
+  vim.cmd.packadd("nvim.undotree")
+  require("undotree").open()
+end, { desc = "Toggle undo tree" })
+
+-- Make the current file executable (scripts)
+map("n", "<leader>X", "<cmd>!chmod +x %<CR>", { desc = "Make file executable", silent = true })
+
 -- Windows [common: Josean]
 -- <C-h/j/k/l> move between Neovim splits; at the edge, hand off to the
 -- surrounding Herdr pane (see lua/config/herdr.lua). Outside Herdr: splits only.
@@ -47,7 +66,7 @@ map("n", "<leader>sh", "<C-w>s", { desc = "Split horizontal" })
 map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close split" })
 
 -- File explorer: 0.13 shows a directory listing buffer (filetype=directory).
-map("n", "-", "<cmd>edit %:p:h<CR>", { desc = "Open parent directory" })
+map("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
 
 -- Pickers (native; see lua/config/picker.lua)
 map("n", "<leader>ff", ":find ", { desc = "Find file" })

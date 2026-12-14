@@ -41,7 +41,9 @@ opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 opt.updatetime = 250
 opt.timeoutlen = 400
 opt.mouse = "a"
-opt.showmode = false        -- mode is shown in the statusline
+opt.showmode = false        -- mode is shown in the statusline (lualine)
+opt.laststatus = 3          -- one global statusline across all splits
+opt.cmdheight = 0           -- hide the command line until it is used (ui2 overlays it)
 opt.winborder = "rounded"   -- borders on floating windows (hover, signature, etc.)
 
 -- Completion: native insert-mode autocompletion (0.12+), no plugin needed.
@@ -49,8 +51,27 @@ opt.autocomplete = true
 opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 opt.pumheight = 12
 
--- Clipboard: sync with the system clipboard. Scheduled because detecting the
--- clipboard provider can slow startup. On WSL install win32yank.exe (see README).
+-- Clipboard: sync with the system clipboard.
+-- WSL: use Windows' built-in clip.exe / PowerShell (no third-party binary; :h clipboard-wsl).
+-- macOS: pbcopy/pbpaste are detected automatically.
+if vim.fn.has("wsl") == 1 then
+  local paste = 'powershell.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))'
+  vim.g.clipboard = {
+    name = "WslClipboard",
+    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
+    paste = { ["+"] = paste, ["*"] = paste },
+    cache_enabled = 0,
+  }
+end
+-- Scheduled because provider detection can slow startup.
 vim.schedule(function()
   opt.clipboard = "unnamedplus"
 end)
+
+-- Disable remote-plugin providers. Nothing in this config uses them, and each
+-- would need an extra package (npm neovim, pynvim, Neovim::Ext, neovim gem).
+-- Removes the vim.provider warnings in :checkhealth.
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0

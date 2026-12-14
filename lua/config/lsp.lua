@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
     local buf = args.buf
     local map = function(lhs, rhs, desc)
-      vim.keymap.set("n", lhs, rhs, { buffer = buf, desc = desc })
+      vim.keymap.set("n", lhs, rhs, { buf = buf, desc = desc })
     end
 
     -- Neovim already maps: K (hover), grn (rename), gra (code action),

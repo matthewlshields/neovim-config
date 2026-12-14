@@ -10,17 +10,58 @@ vim.pack.add({
   gh("mason-org/mason.nvim"),
   -- Treesitter parsers (Lua/Vim parsers ship with Neovim; Python needs this)
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
+  -- Colour scheme (Neovim ships only basic built-in schemes)
+  gh("gnfisher/tomorrow-night-blue.nvim"),
+  -- Trial replacement: same palette via mini.base16 (colors/tnb-base16.lua)
+  gh("nvim-mini/mini.base16"),
+  -- Status line with git branch/diff/diagnostics sections; built-in 'statusline'
+  -- can do this but needs hand-written expressions. Icons from devicons.
+  gh("nvim-lualine/lualine.nvim"),
+  gh("nvim-tree/nvim-web-devicons"),
   -- Animated cursor trail when the cursor jumps (Windows Terminal has no native trail)
   gh("sphamba/smear-cursor.nvim"),
 })
 
 require("mason").setup()
 
--- Parsers compile locally: requires tree-sitter CLI and a C compiler (see README).
+-- Tools Mason keeps installed (audited in docs/decisions.md). Installs are async;
+-- check progress with :Mason. Add a tool here only after evaluating it.
+local mason_tools = { "lua-language-server", "basedpyright", "ruff", "tree-sitter-cli" }
+local registry = require("mason-registry")
+registry.refresh(function()
+  for _, name in ipairs(mason_tools) do
+    local ok_pkg, pkg = pcall(registry.get_package, name)
+    if ok_pkg and not pkg:is_installed() and not pkg:is_installing() then
+      pkg:install()
+    end
+  end
+end)
+
+-- Parsers compile locally: requires tree-sitter CLI (installed by Mason above)
+-- and a C compiler (build-essential on WSL, Xcode CLT on macOS).
 local ok, ts = pcall(require, "nvim-treesitter")
 if ok then
-  ts.install({ "python", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "bash", "json", "toml", "yaml" })
+  -- setup() puts the parser install dir on 'runtimepath' (fixes checkhealth error)
+  ts.setup({ install_dir = vim.fn.stdpath("data") .. "/site" })
+  -- Skip until the CLI exists, so a fresh machine doesn't error on every start.
+  if vim.fn.executable("tree-sitter") == 1 then
+    ts.install({ "python", "lua", "vim", "vimdoc", "query", "markdown", "markdown_inline", "bash", "json", "toml", "yaml" })
+  end
 end
+
+vim.cmd.colorscheme("tomorrow-night-blue")
+
+require("lualine").setup({
+  options = { theme = "OceanicNext" },
+  sections = {
+    lualine_a = { "mode" },
+    lualine_b = { "branch", "diff", "diagnostics" },
+    lualine_c = { "filename" },
+    lualine_x = { "encoding", "fileformat", "filetype" },
+    lualine_y = { "location" },
+    lualine_z = { "progress" },
+  },
+})
 
 require("smear_cursor").setup({
   smear_between_buffers = true,

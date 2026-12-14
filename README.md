@@ -9,30 +9,64 @@ Neovim 0.13 config, native-first. Runs on WSL (Ubuntu) under Windows Terminal.
 curl -LO https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz
 sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz && sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
 
-# Tools: ripgrep (pickers), C compiler + tree-sitter CLI (parsers), unzip (Mason)
+# Tools: ripgrep (pickers), C compiler (parsers), unzip (Mason). Mason installs LSP servers and tree-sitter CLI.
 sudo apt install ripgrep build-essential unzip curl git
-# tree-sitter CLI 0.26.1+: download from https://github.com/tree-sitter/tree-sitter/releases (not npm)
-
-# Clipboard bridge to Windows
-# Put win32yank.exe (https://github.com/equalsraf/win32yank/releases) on your Windows PATH
 
 git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
-nvim   # confirm plugin install on first launch, then :Mason to install
-       # lua-language-server, basedpyright, ruff
+nvim   # confirm plugin install on first launch; Mason then installs
+       # lua-language-server, basedpyright, ruff, tree-sitter-cli (watch :Mason).
+       # Restart once they finish so treesitter parsers build.
 ```
 
 ## Install (macOS)
 
 ```sh
-brew install neovim ripgrep tree-sitter-cli
+brew install neovim ripgrep
 xcode-select --install   # C compiler for treesitter parsers
 git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim
-nvim   # then :Mason, same servers as above
+nvim   # Mason installs the same tools automatically; restart once done
 ```
 
-Clipboard works natively on macOS (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
+Clipboard: WSL uses Windows' built-in `clip.exe`/PowerShell; macOS uses pbcopy/pbpaste (pbcopy/pbpaste). Mason installs servers per machine, so the config itself is identical on both.
 
 Use a Nerd Font in Windows Terminal for icons (optional).
+
+## Edge setup (test a branch before merging)
+
+`NVIM_APPNAME` makes Neovim use a different config folder, with its own plugins,
+undo history and state. Your `main` setup in `~/.config/nvim` is never touched.
+
+```sh
+# One time: second clone, named nvim-edge
+git clone https://github.com/matthewlshields/neovim-config ~/.config/nvim-edge
+
+# Check out the branch to test
+cd ~/.config/nvim-edge
+git fetch origin
+git switch <branch-name>        # e.g. claude/cool-archimedes-a8wzw1
+
+# Run it
+NVIM_APPNAME=nvim-edge nvim
+```
+
+Add an alias to `~/.bashrc` (or `~/.zshrc` on the Mac):
+
+```sh
+alias nvim-edge='NVIM_APPNAME=nvim-edge nvim'
+```
+
+| | main | edge |
+|---|---|---|
+| Config | `~/.config/nvim` | `~/.config/nvim-edge` |
+| Plugins, Mason servers, parsers | `~/.local/share/nvim` | `~/.local/share/nvim-edge` |
+| Undo, shada, logs | `~/.local/state/nvim` | `~/.local/state/nvim-edge` |
+
+First launch of edge installs its own plugins, so confirm the install and run `:Mason`
+again there. To pick up new commits: `git -C ~/.config/nvim-edge pull`, then `:restart`
+in Neovim. Checks worth running: `:checkhealth` and `:checkhealth vim.deprecated`.
+After the branch is merged, update main with `git -C ~/.config/nvim pull`.
+
+To reset edge completely: `rm -rf ~/.local/share/nvim-edge ~/.local/state/nvim-edge`.
 
 ## Keys (leader = Space)
 
@@ -53,6 +87,11 @@ Use a Nerd Font in Windows Terminal for icons (optional).
 | `<C-h/j/k/l>` | Move between windows; at the edge, moves to the next Herdr pane |
 | `<leader>sv` `sh` `sx` | Split vertical / horizontal / close |
 | `J` `K` (visual) | Move selection |
+| `<leader>d` | Delete without yanking |
+| `<leader>rw` | Replace word under cursor in file (`grn` for LSP rename) |
+| `<leader>u` | Undo tree |
+| `<leader>X` | Make file executable |
+| `<C-c>` | Clear search highlight (normal) / exit insert |
 | `<leader>pu` | Update plugins |
 
 In the picker popup: `<Tab>`/`<S-Tab>` move, `<CR>` opens (first match if none selected), `<Up>`/`<Down>` browse history.
@@ -77,6 +116,9 @@ focus_pane_right = ["prefix+l", "ctrl+alt+l"]
 | nvim-lspconfig | Server definitions (cmd, root markers) |
 | mason.nvim | Installs language servers without system packages |
 | nvim-treesitter (main) | Python parser; Neovim bundles only Lua/Vim/C/Markdown/query parsers |
+| tomorrow-night-blue.nvim | Colour scheme |
+| mini.base16 | Trial: same palette as `:colorscheme tnb-base16` (better maintained) |
+| lualine.nvim + nvim-web-devicons | Status line with git/diagnostic sections and icons |
 | smear-cursor.nvim | Cursor trail; Windows Terminal has no native cursor trail |
 
 ## Reference configs
