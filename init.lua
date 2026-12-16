@@ -10,6 +10,10 @@ end
 -- Experimental redesigned message/cmdline UI (0.12+). Remove this line if it misbehaves.
 require("vim._core.ui2").enable({})
 
+-- nvim-tree requires netrw disabled before any plugin loads. [common]
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
