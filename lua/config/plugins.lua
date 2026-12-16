@@ -18,6 +18,9 @@ vim.pack.add({
   -- can do this but needs hand-written expressions. Icons from devicons.
   gh("nvim-lualine/lualine.nvim"),
   gh("nvim-tree/nvim-web-devicons"),
+  -- File tree sidebar with icons. Native 0.13 `dir` replaces the current window
+  -- and has no icons, so it can't be a persistent left panel (docs/decisions.md).
+  gh("nvim-tree/nvim-tree.lua"),
   -- Animated cursor trail when the cursor jumps (Windows Terminal has no native trail)
   gh("sphamba/smear-cursor.nvim"),
 })
@@ -69,3 +72,22 @@ require("smear_cursor").setup({
   smear_insert_mode = true,
   legacy_computing_symbols_support = false,
 })
+
+-- File explorer: left sidebar, open at startup, toggle with <leader>te.
+require("nvim-tree").setup({
+  view = { side = "left", width = 30 },
+  renderer = { group_empty = true }, -- collapse single-child folders (a/b/c)
+  update_focused_file = { enable = true }, -- highlight the current file in the tree
+})
+
+local tree = require("nvim-tree.api").tree
+vim.api.nvim_create_autocmd("VimEnter", {
+  desc = "Open file tree sidebar at startup without taking focus",
+  callback = function()
+    -- Skip short-lived editing sessions (git commit messages, etc.)
+    if vim.bo.filetype == "gitcommit" or vim.bo.filetype == "gitrebase" then return end
+    tree.open({ focus = false })
+  end,
+})
+vim.keymap.set("n", "<leader>te", function() tree.toggle({ focus = false }) end,
+  { desc = "Toggle file explorer" })

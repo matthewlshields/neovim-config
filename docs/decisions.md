@@ -2,7 +2,23 @@
 
 Record of features considered and kept or dropped. Revisit when needs change.
 
-## Dropped: nvim-tree.lua (file tree sidebar) — 2026-12
+## Re-added: nvim-tree.lua (file tree sidebar) — 2026-12-16
+
+Wanted a persistent left sidebar with icons, toggleable. Native 0.13 `dir` can't do
+either (table below), so the plugin comes back. Opens at startup without focus;
+`<leader>te` toggles. Icons come from nvim-web-devicons (already installed).
+
+Security evaluation (from git history; GitHub archived status and advisories not
+checkable from this environment, verify on GitHub):
+- Last commit 2026-12-16; latest release v1.20 on 2026-11-27. Not archived.
+- Maintainers: one lead (Alexander Courtis, 67 of ~110 commits since 2025-06) plus
+  several regular contributors and dependabot. Flag: lead-maintainer-heavy;
+  acceptable because the project is long-lived, widely used, and releases regularly.
+- Executes: pure Lua. Runs `git status`/`git rev-parse` for git signs, and performs
+  file create/rename/delete/trash only on user action. Downloads nothing.
+- Verdict: Keep; watch.
+
+## Earlier: Dropped nvim-tree.lua (file tree sidebar) — 2026-12
 
 **Was in:** previous laptop config (with nvim-web-devicons).
 
