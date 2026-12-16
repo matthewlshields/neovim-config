@@ -1,8 +1,27 @@
 -- Key mappings. <leader> is <Space> (set in init.lua).
 local map = vim.keymap.set
 
--- Clear search highlight
-map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+-- Save Neovim's default <C-l> (redraw, clear search highlight, clear multicursor
+-- selections) before <C-l> is remapped for Herdr pane navigation below.
+local default_ctrl_l = vim.fn.maparg("<C-l>", "n", false, true)
+
+-- Run the saved default <C-l>. Falls back to the built-in redraw if no
+-- default mapping exists.
+local function run_default_ctrl_l()
+  if default_ctrl_l.callback then
+    default_ctrl_l.callback()
+  elseif default_ctrl_l.rhs and default_ctrl_l.rhs ~= "" then
+    vim.api.nvim_feedkeys(vim.keycode(default_ctrl_l.rhs), "n", false)
+  else
+    vim.cmd("normal! \12")
+  end
+end
+
+-- <Esc> takes over <C-l>'s job: clears search highlight and multicursor selections
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  run_default_ctrl_l()
+end, { desc = "Clear search highlight and multicursor selections" })
 map("n", "<C-c>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- <C-c> in insert mode skips InsertLeave autocmds; map it to a real <Esc>
