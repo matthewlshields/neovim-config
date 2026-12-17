@@ -2,6 +2,18 @@
 
 Record of features considered and kept or dropped. Revisit when needs change.
 
+## Added: cheatsheet (native) — 2026-12-17
+
+Toggleable float listing this config's keymaps and user commands with their
+descriptions (`<leader>?` or `:Cheatsheet`). No plugin (which-key etc.): Neovim's keymap
+and command APIs already expose `desc`, and a float is a few lines of Lua.
+
+How it tells custom from built-in: `init.lua` snapshots keymaps/commands before the
+config runs, before/after `plugins.lua`, and at the end. Shown: global maps added or
+changed by the config, commands the config defined (plugin commands hidden), and the
+current file buffer's maps (LSP and filetype keys). Runtime plugins and `<Plug>` maps
+are hidden. Every keymap already needs a `desc` (CLAUDE.md), so the list stays complete.
+
 ## Re-added: nvim-tree.lua (file tree sidebar) — 2026-12-16
 
 Wanted a persistent left sidebar with icons, toggleable. Native 0.13 `dir` can't do
