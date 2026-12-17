@@ -56,14 +56,16 @@ def closed_pr(branch):
 def segments(cmd):
     """Split a shell command into simple commands, in execution order."""
     try:
-        lex = shlex.shlex(cmd, posix=True, punctuation_chars=";&|()")
+        # Newlines separate commands too, so treat them as punctuation, not whitespace.
+        lex = shlex.shlex(cmd, posix=True, punctuation_chars=";&|()\n")
+        lex.whitespace = " \t\r"
         lex.whitespace_split = True
         tokens = list(lex)
     except ValueError:
-        tokens = cmd.split()
+        tokens = cmd.replace("\n", " ; ").split()
     seg = []
     for t in tokens:
-        if t and set(t) <= set(";&|()"):
+        if t and set(t) <= set(";&|()\n"):
             if seg:
                 yield seg
             seg = []
@@ -134,6 +136,9 @@ def main():
                 check_branch(branch)
                 checked.add(branch)
             if sub == "push":
+                bulk = {"--all", "--mirror", "--branches"} & set(rest)
+                if bulk:
+                    block(f"`git push {bulk.pop()}` can update main/master; push the work branch only.")
                 for a in rest:
                     dest = a.split(":", 1)[-1].lstrip("+")
                     dest = dest.removeprefix("refs/heads/")
