@@ -43,19 +43,34 @@ tmp="$(mktemp -d)"
 [[ -n "${KEEP:-}" ]] && echo "verify: temp dir $tmp" || trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/config"
 ln -s "$repo" "$tmp/config/nvim"
+# NVIM_APPNAME picks the config dir name; pin it so an inherited value
+# (e.g. nvim-edge) can't point Neovim away from the linked repo.
+export NVIM_APPNAME=nvim
 export XDG_CONFIG_HOME="$tmp/config" XDG_DATA_HOME="$tmp/data" \
   XDG_STATE_HOME="$tmp/state" XDG_CACHE_HOME="$tmp/cache"
 
-# First run installs plugins (vim.pack prompts are auto-accepted headless).
-timeout 300 "$nvim" --headless -c 'qa' >"$tmp/install.log" 2>&1 || true
+# Portable time limit: GNU timeout, Homebrew gtimeout, else perl alarm (stock macOS).
+limit() {
+  local secs="$1"; shift
+  if command -v timeout >/dev/null; then timeout "$secs" "$@"
+  elif command -v gtimeout >/dev/null; then gtimeout "$secs" "$@"
+  else perl -e 'alarm shift; exec @ARGV' "$secs" "$@"
+  fi
+}
 
-# Second run: plugins present; check for errors.
-if timeout 120 "$nvim" --headless -c "luafile $repo/scripts/verify.lua" 2>&1 | tee "$tmp/verify.log"; then
-  :
-fi
+# First run installs plugins (vim.pack prompts are auto-accepted headless).
+limit 300 "$nvim" --headless -c 'qa' >"$tmp/install.log" 2>&1 || true
+
+# Second run: plugins present; check for errors. Neovim must also exit cleanly
+# (a hang on exit after printing PASS still fails).
+status=0
+limit 120 "$nvim" --headless -c "luafile $repo/scripts/verify.lua" 2>&1 | tee "$tmp/verify.log" \
+  || status=$?
 # Unsilenced errors in init files print "Error detected while processing" / "E123:".
 if grep -Eq 'Error detected while processing|^E[0-9]+:' "$tmp/verify.log"; then
   echo "verify: startup errors above" >&2
+elif [[ $status -ne 0 ]]; then
+  echo "verify: Neovim exited with status $status" >&2
 elif grep -q '^VERIFY PASS' "$tmp/verify.log"; then
   exit 0
 fi
