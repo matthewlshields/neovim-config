@@ -2,7 +2,7 @@
 -- Add an entry to `keymaps` when you add a keymap that must not silently break.
 local keymaps = {
   { "n", "<leader>te" }, -- toggle file explorer
-  { "n", "<leader>?" }, -- toggle cheatsheet
+  { "n", "<leader>k" }, -- toggle cheatsheet
   { "n", "<leader>ff" }, -- find file
   { "n", "<Esc>" }, -- clear highlight + multicursor
   { "n", "<C-l>" }, -- Herdr pane right

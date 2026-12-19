@@ -78,7 +78,7 @@ To reset edge completely: `rm -rf ~/.local/share/nvim-edge ~/.local/state/nvim-e
 | `<leader>fb` / `fr` / `fh` | Buffers / recent files / help |
 | `-` | Open parent directory |
 | `n` `N` `*` `#` `<C-d>` `<C-u>` `<C-o>` `<C-i>` `G` `%` | Move and center |
-| `<leader>?` / `:Cheatsheet` | Toggle cheatsheet: this config's keys and commands (`q` closes) |
+| `<leader>k` / `:Cheatsheet` | Toggle cheatsheet: this config's keys and commands (`q` closes) |
 | `<leader>te` | Toggle file explorer sidebar (nvim-tree; open at startup) |
 | `<leader>tc` | Toggle always-centered cursor |
 | `gd` `gy` `gD` | Definition / type definition / declaration (centered) |

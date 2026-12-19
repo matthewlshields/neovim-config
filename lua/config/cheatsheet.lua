@@ -1,7 +1,7 @@
 -- Cheatsheet: a toggleable float listing this config's keymaps and commands.
 -- Native: compares snapshots of the keymap/command tables taken during startup,
 -- so Neovim's built-in defaults are hidden and only customizations are shown.
--- Toggle: <leader>? or :Cheatsheet. Close: q, <Esc>, or the toggle again.
+-- Toggle: <leader>k or :Cheatsheet. Close: q, <Esc>, or the toggle again.
 local M = {}
 
 local snaps = {}
@@ -180,7 +180,9 @@ function M.toggle()
 end
 
 function M.setup()
-  vim.keymap.set("n", "<leader>?", M.toggle, { desc = "Toggle cheatsheet (my keys and commands)" })
+  -- <leader>k ("keys"), not <leader>?: `?` needs Shift, which often misses the
+  -- 400 ms 'timeoutlen' so `?` started a backward search instead.
+  vim.keymap.set("n", "<leader>k", M.toggle, { desc = "Toggle cheatsheet (my keys and commands)" })
   vim.api.nvim_create_user_command("Cheatsheet", M.toggle, { desc = "Toggle cheatsheet" })
   M.snapshot("done") -- end of init.lua; anything later is a runtime plugin
 end

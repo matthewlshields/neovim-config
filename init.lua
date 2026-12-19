@@ -11,7 +11,7 @@ end
 require("vim._core.ui2").enable({})
 
 -- Snapshot keymaps/commands before the config runs, so the cheatsheet
--- (<leader>?) can show only this config's additions.
+-- (<leader>k) can show only this config's additions.
 local cheatsheet = require("config.cheatsheet")
 cheatsheet.snapshot("start")
 

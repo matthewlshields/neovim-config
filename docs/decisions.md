@@ -5,7 +5,7 @@ Record of features considered and kept or dropped. Revisit when needs change.
 ## Added: cheatsheet (native) — 2026-12-17
 
 Toggleable float listing this config's keymaps and user commands with their
-descriptions (`<leader>?` or `:Cheatsheet`). No plugin (which-key etc.): Neovim's keymap
+descriptions (`<leader>k` or `:Cheatsheet`). No plugin (which-key etc.): Neovim's keymap
 and command APIs already expose `desc`, and a float is a few lines of Lua.
 
 How it tells custom from built-in: `init.lua` snapshots keymaps/commands before the
