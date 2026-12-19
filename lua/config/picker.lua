@@ -58,6 +58,7 @@ vim.api.nvim_create_user_command("Grep", function()
   vim.api.nvim_win_set_cursor(0, { item.lnum, math.max(item.col - 1, 0) })
   vim.cmd("normal! zz")
 end, {
+  desc = "Live grep (rg); pick a match to jump to it",
   nargs = "+",
   complete = function(arglead)
     if #arglead < 2 then return {} end
